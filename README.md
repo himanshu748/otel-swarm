@@ -4,7 +4,9 @@
 
 OpenTelemetry instrumentation for multi-agent LLM systems. One `createSwarm()` call gives you GenAI-semconv spans for every agent and every model call, fallback promotions recorded as span events, critic catches as span events, and a mirrored local event bus so a live UI can stream exactly what your tracing backend stores (one pipeline, two consumers, and they can never disagree).
 
-Built during the Agents of SigNoz hackathon to instrument [DevSwarm](https://github.com/himanshu748/devswarm), extracted because any multi-agent system has the same observability problem: parallel agents, model fallbacks and review loops are opaque without traces, and nobody wants to hand-wire OTel for every role.
+Parallel agents, model fallbacks and review loops are opaque without traces. This small library extracts the shared instrumentation used by [DevSwarm](https://github.com/himanshu748/devswarm), so other agent systems can instrument their own roles without wiring every span manually.
+
+[Contributor guide](CONTRIBUTING.md) · [Run a local example](#run-the-example) · [API](#api)
 
 ## Install
 
@@ -97,6 +99,10 @@ npm ci
 npm test          # node:test suite with an in-memory exporter, no backend needed
 npm run example
 ```
+
+## Project history
+
+Originally developed to instrument DevSwarm during the Agents of SigNoz hackathon. The library and importable dashboards are independently reusable.
 
 ## License
 
